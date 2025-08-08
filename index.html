@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gmail Web App</title>
+  <meta name="color-scheme" content="light dark" />
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; padding: 24px; }
+    .card { max-width: 640px; margin: 0 auto; padding: 24px; border-radius: 12px; border: 1px solid #e5e7eb; background: #fff; }
+    h1 { margin: 0 0 12px; font-size: 20px; }
+    p { margin: 8px 0 16px; line-height: 1.5; }
+    button { padding: 12px 16px; border-radius: 10px; border: none; cursor: pointer; background: #0a84ff; color: #fff; font-weight: 600; }
+    .secondary { background: #111827; color: #fff; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #0b0f15; color: #e5e7eb; }
+      .card { background: #111827; border-color: #1f2937; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Открываем Gmail</h1>
+    <p>
+      Попробуем открыть Gmail прямо здесь. Если Google заблокирует вход во встроенном браузере,
+      нажмите «Открыть во внешнем браузере».
+    </p>
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      <button id="open-internal">Открыть здесь (попробовать)</button>
+      <button id="open-external" class="secondary">Открыть во внешнем браузере</button>
+    </div>
+    <p id="status" style="opacity:.8;"></p>
+  </div>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script>
+    const tg = window.Telegram?.WebApp;
+    const gmailUrl = "https://mail.google.com/";
+
+    function setStatus(text) {
+      const el = document.getElementById("status");
+      el.textContent = text || "";
+    }
+
+    try { tg && tg.expand(); } catch (_) {}
+
+    // Попытка сразу перейти на Gmail
+    window.addEventListener("load", () => {
+      setStatus("Пробуем открыть Gmail внутри Web App...");
+      try {
+        window.location.href = gmailUrl;
+      } catch (e) {
+        setStatus("Не удалось перейти автоматически. Используйте кнопки.");
+      }
+    }, { once: true });
+
+    document.getElementById("open-internal").addEventListener("click", () => {
+      try {
+        window.location.href = gmailUrl;
+      } catch (e) {
+        setStatus("Не удалось открыть внутри Web App.");
+      }
+    });
+
+    document.getElementById("open-external").addEventListener("click", () => {
+      if (tg && tg.openLink) {
+        tg.openLink(gmailUrl, { try_instant_view: false });
+      } else {
+        window.open(gmailUrl, "_blank");
+      }
+    });
+  </script>
+</body>
+</html>
