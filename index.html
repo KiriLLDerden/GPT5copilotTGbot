@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Gmail Web App</title>
+  <title>Copilot Web App</title>
   <meta name="color-scheme" content="light dark" />
   <style>
     body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; padding: 24px; }
@@ -20,9 +20,9 @@
 </head>
 <body>
   <div class="card">
-    <h1>Открываем Gmail</h1>
+    <h1>Открываем Copilot</h1>
     <p>
-      Попробуем открыть Gmail прямо здесь. Если Google заблокирует вход во встроенном браузере,
+      Попробуем открыть Copilot прямо здесь. Если Microsoft заблокирует вход во встроенном браузере,
       нажмите «Открыть во внешнем браузере».
     </p>
     <div style="display:flex; gap:12px; flex-wrap:wrap;">
@@ -35,7 +35,7 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script>
     const tg = window.Telegram?.WebApp;
-    const gmailUrl = "https://mail.google.com/";
+    const copilotUrl = "https://copilot.microsoft.com/";
 
     function setStatus(text) {
       const el = document.getElementById("status");
@@ -44,11 +44,11 @@
 
     try { tg && tg.expand(); } catch (_) {}
 
-    // Попытка сразу перейти на Gmail
+    // Попытка сразу перейти на Copilot
     window.addEventListener("load", () => {
-      setStatus("Пробуем открыть Gmail внутри Web App...");
+      setStatus("Пробуем открыть Copilot внутри Web App...");
       try {
-        window.location.href = gmailUrl;
+        window.location.href = copilotUrl;
       } catch (e) {
         setStatus("Не удалось перейти автоматически. Используйте кнопки.");
       }
@@ -56,7 +56,7 @@
 
     document.getElementById("open-internal").addEventListener("click", () => {
       try {
-        window.location.href = gmailUrl;
+        window.location.href = copilotUrl;
       } catch (e) {
         setStatus("Не удалось открыть внутри Web App.");
       }
@@ -64,9 +64,9 @@
 
     document.getElementById("open-external").addEventListener("click", () => {
       if (tg && tg.openLink) {
-        tg.openLink(gmailUrl, { try_instant_view: false });
+        tg.openLink(copilotUrl, { try_instant_view: false });
       } else {
-        window.open(gmailUrl, "_blank");
+        window.open(copilotUrl, "_blank");
       }
     });
   </script>
